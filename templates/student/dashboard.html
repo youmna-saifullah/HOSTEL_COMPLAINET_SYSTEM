@@ -1,0 +1,57 @@
+<!--
+  templates/student/dashboard.html
+  --------------------------------
+  Student dashboard View. Shows statistics cards + quick actions.
+  Rendered by routes/student_routes.py -> dashboard().
+-->
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+{% block page_title %}Student Dashboard{% endblock %}
+{% block sidebar %}{% include "partials/student_sidebar.html" %}{% endblock %}
+
+{% block content %}
+<h4 class="section-title">Overview</h4>
+
+<!-- Statistics cards -->
+<div class="stats-grid">
+    <div class="stat-card stat-total">
+        <div class="stat-icon"><i class="bi bi-collection"></i></div>
+        <div>
+            <div class="stat-value">{{ stats.total }}</div>
+            <div class="stat-label">Total Complaints</div>
+        </div>
+    </div>
+    <div class="stat-card stat-pending">
+        <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+        <div>
+            <div class="stat-value">{{ stats.pending }}</div>
+            <div class="stat-label">Pending</div>
+        </div>
+    </div>
+    <div class="stat-card stat-progress">
+        <div class="stat-icon"><i class="bi bi-gear"></i></div>
+        <div>
+            <div class="stat-value">{{ stats.in_progress }}</div>
+            <div class="stat-label">In Progress</div>
+        </div>
+    </div>
+    <div class="stat-card stat-resolved">
+        <div class="stat-icon"><i class="bi bi-check2-circle"></i></div>
+        <div>
+            <div class="stat-value">{{ stats.resolved }}</div>
+            <div class="stat-label">Resolved</div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick actions -->
+<div class="quick-actions">
+    <a href="{{ url_for('student.add') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Add New Complaint
+    </a>
+    <a href="{{ url_for('student.my_complaints') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-list-ul"></i> View My Complaints
+    </a>
+</div>
+{% endblock %}

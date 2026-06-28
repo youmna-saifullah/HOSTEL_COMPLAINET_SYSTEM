@@ -1,0 +1,98 @@
+<!--
+  templates/student/my_complaints.html
+  ------------------------------------
+  View My Complaints (table with live search + delete).
+  Rendered by routes/student_routes.py -> my_complaints().
+-->
+{% extends "base.html" %}
+
+{% block title %}My Complaints{% endblock %}
+{% block page_title %}My Complaints{% endblock %}
+{% block sidebar %}{% include "partials/student_sidebar.html" %}{% endblock %}
+
+{% block content %}
+<div class="card table-card">
+    <div class="card-body">
+        <div class="table-toolbar">
+            <h4 class="section-title mb-0">All My Complaints</h4>
+            <input type="text" id="searchInput" class="form-control search-box"
+                   placeholder="Search complaints...">
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle" id="complaintTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in complaints %}
+                    <tr>
+                        <td>{{ c.id }}</td>
+                        <td>
+                            <div class="fw-semibold">{{ c.title }}</div>
+                            <div class="text-muted small">{{ c.description }}</div>
+                        </td>
+                        <td><span class="badge badge-category">{{ c.category }}</span></td>
+                        <td>
+                            {% if c.status == 'Pending' %}
+                                <span class="badge badge-pending">Pending</span>
+                            {% elif c.status == 'In Progress' %}
+                                <span class="badge badge-progress">In Progress</span>
+                            {% else %}
+                                <span class="badge badge-resolved">Resolved</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-muted small">{{ c.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td class="text-end">
+                            <div class="action-buttons">
+                                <!-- Edit: opens the pre-filled edit form -->
+                                <a href="{{ url_for('student.edit', complaint_id=c.id) }}"
+                                   class="btn btn-sm btn-outline-primary"
+                                   title="Edit complaint" aria-label="Edit complaint">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <!-- Delete -->
+                                <form method="POST"
+                                      action="{{ url_for('student.delete', complaint_id=c.id) }}"
+                                      onsubmit="return confirm('Delete this complaint?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                            title="Delete complaint" aria-label="Delete complaint">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            No complaints yet. <a href="{{ url_for('student.add') }}">Add one</a>.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Simple client-side table search -->
+<script>
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('keyup', function () {
+        const term = this.value.toLowerCase();
+        document.querySelectorAll('#complaintTable tbody tr').forEach(function (row) {
+            row.style.display = row.textContent.toLowerCase().includes(term) ? '' : 'none';
+        });
+    });
+</script>
+{% endblock %}

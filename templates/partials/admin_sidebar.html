@@ -1,0 +1,22 @@
+<!-- Reusable Admin sidebar navigation (View partial) -->
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <i class="bi bi-person-badge-fill"></i>
+        <span>Admin Panel</span>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="{{ url_for('admin.dashboard') }}"
+           class="{{ 'active' if request.endpoint == 'admin.dashboard' }}">
+            <i class="bi bi-speedometer2"></i> All Complaints
+        </a>
+        <a href="{{ url_for('admin.dashboard', status='Pending') }}">
+            <i class="bi bi-hourglass-split"></i> Pending
+        </a>
+        <a href="{{ url_for('admin.dashboard', status='In Progress') }}">
+            <i class="bi bi-gear"></i> In Progress
+        </a>
+        <a href="{{ url_for('admin.dashboard', status='Resolved') }}">
+            <i class="bi bi-check2-circle"></i> Resolved
+        </a>
+    </nav>
+</aside>

@@ -1,0 +1,51 @@
+<!--
+  templates/student/edit_complaint.html
+  -------------------------------------
+  Edit Complaint form View (pre-filled with current values).
+  Rendered by routes/student_routes.py -> edit() (GET).
+  Submits (POST) back to the same route which calls the controller.
+-->
+{% extends "base.html" %}
+
+{% block title %}Edit Complaint{% endblock %}
+{% block page_title %}Edit Complaint{% endblock %}
+{% block sidebar %}{% include "partials/student_sidebar.html" %}{% endblock %}
+
+{% block content %}
+<div class="card form-card">
+    <div class="card-body">
+        <h4 class="section-title">Edit Complaint #{{ complaint.id }}</h4>
+
+        <form method="POST" action="{{ url_for('student.edit', complaint_id=complaint.id) }}">
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input type="text" name="title" class="form-control"
+                       value="{{ complaint.title }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Category</label>
+                <select name="category" class="form-select" required>
+                    {% for category in categories %}
+                        <option value="{{ category }}"
+                                {{ 'selected' if complaint.category == category }}>
+                            {{ category }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" rows="4"
+                          required>{{ complaint.description }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save"></i> Save Changes
+            </button>
+            <a href="{{ url_for('student.my_complaints') }}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

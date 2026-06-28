@@ -1,0 +1,228 @@
+/*
+  static/css/style.css
+  --------------------
+  Project stylesheet (part of the View layer).
+  Primary brand color: #F89344
+*/
+
+:root {
+    --primary: #F89344;
+    --primary-dark: #e07a2b;
+    --primary-soft: #fff1e6;
+    --ink: #2b2b2b;
+    --muted: #8a8a8a;
+    --bg: #f5f6fa;
+    --sidebar-bg: #1f2430;
+    --sidebar-ink: #c8cdd8;
+    --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+/* ============ Bootstrap primary overrides ============ */
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+a { color: var(--primary-dark); }
+
+/* ============================================================
+   LANDING PAGE
+   ============================================================ */
+body.landing {
+    background: linear-gradient(135deg, #fff 0%, var(--primary-soft) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.landing-wrap { text-align: center; padding: 30px; width: 100%; max-width: 900px; }
+.landing-logo { font-size: 64px; color: var(--primary); }
+.landing-header h1 { font-weight: 700; margin: 12px 0 4px; }
+.landing-header p { color: var(--muted); margin-bottom: 36px; }
+
+.role-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+.role-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 36px 24px;
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: var(--card-shadow);
+    transition: transform .18s ease, box-shadow .18s ease;
+    border: 1px solid #f0f0f0;
+}
+.role-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(248, 147, 68, 0.25);
+}
+.role-icon {
+    width: 80px; height: 80px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 36px;
+    display: flex; align-items: center; justify-content: center;
+}
+.role-card h3 { font-weight: 700; margin-bottom: 6px; }
+.role-card p { color: var(--muted); margin-bottom: 18px; }
+.role-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 22px;
+    border-radius: 30px;
+    font-weight: 600;
+}
+.landing-footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+
+/* ============================================================
+   APP LAYOUT (sidebar + content)
+   ============================================================ */
+.layout { display: flex; min-height: 100vh; }
+
+.sidebar {
+    width: 250px;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-ink);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 16px;
+}
+.sidebar-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 18px; font-weight: 700; color: #fff;
+    padding: 6px 10px 22px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    margin-bottom: 16px;
+}
+.sidebar-brand i { color: var(--primary); font-size: 22px; }
+.sidebar-nav { display: flex; flex-direction: column; gap: 4px; }
+.sidebar-nav a {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    color: var(--sidebar-ink);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background .15s ease, color .15s ease;
+}
+.sidebar-nav a:hover { background: rgba(255,255,255,.06); color: #fff; }
+.sidebar-nav a.active { background: var(--primary); color: #fff; }
+
+.content { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+.topbar {
+    height: 62px;
+    background: #fff;
+    border-bottom: 1px solid #ececec;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px;
+}
+.topbar-title { font-weight: 600; font-size: 18px; }
+
+.page-body { padding: 26px; }
+.section-title { font-weight: 700; margin-bottom: 18px; }
+
+/* ============================================================
+   STATISTICS CARDS
+   ============================================================ */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 26px;
+}
+.stat-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: var(--card-shadow);
+    border-left: 5px solid var(--primary);
+}
+.stat-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; color: #fff;
+    background: var(--primary);
+}
+.stat-value { font-size: 26px; font-weight: 700; line-height: 1; }
+.stat-label { color: var(--muted); font-size: 14px; }
+
+.stat-total    { border-left-color: var(--primary); }
+.stat-total .stat-icon { background: var(--primary); }
+.stat-pending  { border-left-color: #e0a800; }
+.stat-pending .stat-icon { background: #e0a800; }
+.stat-progress { border-left-color: #2f80ed; }
+.stat-progress .stat-icon { background: #2f80ed; }
+.stat-resolved { border-left-color: #27ae60; }
+.stat-resolved .stat-icon { background: #27ae60; }
+
+/* ============================================================
+   CARDS / TABLES
+   ============================================================ */
+.card { border: none; border-radius: 14px; box-shadow: var(--card-shadow); }
+.form-card { max-width: 640px; }
+.quick-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.table-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+}
+.toolbar-right { display: flex; gap: 10px; flex-wrap: wrap; }
+.search-box { max-width: 240px; }
+.filter-form .form-select { min-width: 160px; }
+.status-form .form-select { min-width: 130px; }
+
+/* Inline action buttons (Edit / Delete) kept on one row */
+.action-buttons { display: inline-flex; gap: 6px; justify-content: flex-end; }
+.action-buttons form { display: inline; margin: 0; }
+
+.table thead th {
+    color: var(--muted);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    border-bottom: 2px solid #eee;
+}
+
+/* ============ Badges ============ */
+.badge { padding: 6px 11px; border-radius: 20px; font-weight: 600; font-size: 12px; }
+.badge-category { background: var(--primary-soft); color: var(--primary-dark); }
+.badge-pending  { background: #fff3cd; color: #9a7400; }
+.badge-progress { background: #e3efff; color: #1c5fc0; }
+.badge-resolved { background: #e3f9ec; color: #1d8a4e; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .role-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; }
+    .sidebar-nav { flex-direction: row; flex-wrap: wrap; }
+    .stats-grid { grid-template-columns: 1fr; }
+}

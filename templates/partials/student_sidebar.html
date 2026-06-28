@@ -1,0 +1,21 @@
+<!-- Reusable Student sidebar navigation (View partial) -->
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <i class="bi bi-mortarboard-fill"></i>
+        <span>Student Panel</span>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="{{ url_for('student.dashboard') }}"
+           class="{{ 'active' if request.endpoint == 'student.dashboard' }}">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+        <a href="{{ url_for('student.add') }}"
+           class="{{ 'active' if request.endpoint == 'student.add' }}">
+            <i class="bi bi-plus-circle"></i> Add Complaint
+        </a>
+        <a href="{{ url_for('student.my_complaints') }}"
+           class="{{ 'active' if request.endpoint == 'student.my_complaints' }}">
+            <i class="bi bi-list-ul"></i> My Complaints
+        </a>
+    </nav>
+</aside>

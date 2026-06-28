@@ -1,0 +1,154 @@
+<!--
+  templates/admin/dashboard.html
+  ------------------------------
+  Admin dashboard View: statistics cards, status filter, complaints table
+  with inline status update + delete, and a live search box.
+  Rendered by routes/admin_routes.py -> dashboard().
+-->
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+{% block page_title %}Admin Dashboard{% endblock %}
+{% block sidebar %}{% include "partials/admin_sidebar.html" %}{% endblock %}
+
+{% block content %}
+<h4 class="section-title">Overview</h4>
+
+<!-- Statistics cards -->
+<div class="stats-grid">
+    <div class="stat-card stat-total">
+        <div class="stat-icon"><i class="bi bi-collection"></i></div>
+        <div>
+            <div class="stat-value">{{ stats.total }}</div>
+            <div class="stat-label">Total</div>
+        </div>
+    </div>
+    <div class="stat-card stat-pending">
+        <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+        <div>
+            <div class="stat-value">{{ stats.pending }}</div>
+            <div class="stat-label">Pending</div>
+        </div>
+    </div>
+    <div class="stat-card stat-progress">
+        <div class="stat-icon"><i class="bi bi-gear"></i></div>
+        <div>
+            <div class="stat-value">{{ stats.in_progress }}</div>
+            <div class="stat-label">In Progress</div>
+        </div>
+    </div>
+    <div class="stat-card stat-resolved">
+        <div class="stat-icon"><i class="bi bi-check2-circle"></i></div>
+        <div>
+            <div class="stat-value">{{ stats.resolved }}</div>
+            <div class="stat-label">Resolved</div>
+        </div>
+    </div>
+</div>
+
+<div class="card table-card">
+    <div class="card-body">
+        <div class="table-toolbar">
+            <h4 class="section-title mb-0">All Complaints</h4>
+
+            <div class="toolbar-right">
+                <!-- Filter by Status -->
+                <form method="GET" action="{{ url_for('admin.dashboard') }}" class="filter-form">
+                    <select name="status" class="form-select" onchange="this.form.submit()"
+                            title="Filter by status" aria-label="Filter by status">
+                        <option value="" {{ 'selected' if not active_filter }}>All Statuses</option>
+                        {% for s in statuses %}
+                            <option value="{{ s }}" {{ 'selected' if active_filter == s }}>{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </form>
+
+                <!-- Live search -->
+                <input type="text" id="searchInput" class="form-control search-box"
+                       placeholder="Search...">
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle" id="complaintTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Update Status</th>
+                        <th class="text-end">Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in complaints %}
+                    <tr>
+                        <td>{{ c.id }}</td>
+                        <td>
+                            <div class="fw-semibold">{{ c.title }}</div>
+                            <div class="text-muted small">{{ c.description }}</div>
+                        </td>
+                        <td><span class="badge badge-category">{{ c.category }}</span></td>
+                        <td>
+                            {% if c.status == 'Pending' %}
+                                <span class="badge badge-pending">Pending</span>
+                            {% elif c.status == 'In Progress' %}
+                                <span class="badge badge-progress">In Progress</span>
+                            {% else %}
+                                <span class="badge badge-resolved">Resolved</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-muted small">{{ c.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            <!-- Update Complaint Status -->
+                            <form method="POST"
+                                  action="{{ url_for('admin.update', complaint_id=c.id) }}"
+                                  class="status-form">
+                                <select name="status" class="form-select form-select-sm"
+                                        onchange="this.form.submit()"
+                                        title="Update status" aria-label="Update status">
+                                    {% for s in statuses %}
+                                        <option value="{{ s }}" {{ 'selected' if c.status == s }}>{{ s }}</option>
+                                    {% endfor %}
+                                </select>
+                            </form>
+                        </td>
+                        <td class="text-end">
+                            <form method="POST"
+                                  action="{{ url_for('admin.delete', complaint_id=c.id) }}"
+                                  onsubmit="return confirm('Delete this complaint?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                        title="Delete complaint" aria-label="Delete complaint">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            No complaints found for this filter.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Simple client-side table search -->
+<script>
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('keyup', function () {
+        const term = this.value.toLowerCase();
+        document.querySelectorAll('#complaintTable tbody tr').forEach(function (row) {
+            row.style.display = row.textContent.toLowerCase().includes(term) ? '' : 'none';
+        });
+    });
+</script>
+{% endblock %}

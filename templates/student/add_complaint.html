@@ -1,0 +1,49 @@
+<!--
+  templates/student/add_complaint.html
+  ------------------------------------
+  Add Complaint form View.
+  Rendered by routes/student_routes.py -> add() (GET).
+  Submits (POST) back to the same route which calls the controller.
+-->
+{% extends "base.html" %}
+
+{% block title %}Add Complaint{% endblock %}
+{% block page_title %}Add Complaint{% endblock %}
+{% block sidebar %}{% include "partials/student_sidebar.html" %}{% endblock %}
+
+{% block content %}
+<div class="card form-card">
+    <div class="card-body">
+        <h4 class="section-title">New Complaint</h4>
+
+        <form method="POST" action="{{ url_for('student.add') }}">
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input type="text" name="title" class="form-control"
+                       placeholder="e.g. No water supply in Block A" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Category</label>
+                <select name="category" class="form-select" required>
+                    <option value="" disabled selected>Select a category</option>
+                    {% for category in categories %}
+                        <option value="{{ category }}">{{ category }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" rows="4"
+                          placeholder="Describe the problem in detail..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-send"></i> Submit Complaint
+            </button>
+            <a href="{{ url_for('student.dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
